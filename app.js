@@ -1,13 +1,13 @@
 const $ = s => document.querySelector(s);
 const T = {
-  en: { title:'👑 My Chess Kingdom', cpu:'🤖 Play the computer', two:'👫 Two players', easy:'🐣 Easy', mid:'🦊 Medium', hard:'🦁 Hard',
+  en: { title:'👑 Maimoun\'s Chess Kingdom', cpu:'🤖 Play the computer', two:'👫 Two players', easy:'🐣 Easy', mid:'🦊 Medium', hard:'🦁 Hard',
     play:'▶ Play!', resume:'⏯ Continue game', home:'Menu', undo:'Undo', hint:'Hint', sound:'Sound', labels:'Symbols',
     wins:'{n} wins! 🎉', draw:'It\'s a draw! 🤝', stale:'No moves left, and no check.', rep:'Same position three times.',
     fifty:'50 moves without a capture or pawn move.', bare:'Not enough pieces to checkmate.', mate:'Checkmate!', again:'Play again',
     check:'Check! 😮', promo:'Choose your new hero!', think:'Hmm… 🤔', stars:'⭐ Games won against the computer: ',
     yay:['Got one! 😄','Yes! 💪','Mine! ⭐','Boom! 💥'], oops:['Oh no! 🙈','Hey! 😅','Good move! 👏','Ouch! 🙃'],
     p1:'Rami', p2:'Maimoun' },
-  ar: { title:'👑 مملكة الشطرنج', cpu:'🤖 ضد الكمبيوتر', two:'👫 لاعبان', easy:'🐣 سهل', mid:'🦊 متوسط', hard:'🦁 صعب',
+  ar: { title:'👑 مملكة ميمون للشطرنج', cpu:'🤖 ضد الكمبيوتر', two:'👫 لاعبان', easy:'🐣 سهل', mid:'🦊 متوسط', hard:'🦁 صعب',
     play:'▶ العب!', resume:'⏯ أكمل اللعبة', home:'القائمة', undo:'تراجع', hint:'تلميح', sound:'الصوت', labels:'الرموز',
     wins:'فاز {n}! 🎉', draw:'تعادل! 🤝', stale:'لا توجد نقلة ممكنة ولا يوجد كش.', rep:'تكرّر الوضع ثلاث مرات.',
     fifty:'خمسون نقلة دون أكل أو تحريك بيدق.', bare:'القطع لا تكفي للإماتة.', mate:'كش مات!', again:'العب مرة أخرى',
