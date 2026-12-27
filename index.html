@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>My Chess Kingdom</title>
+<meta name="theme-color" content="#4b2a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="menu">
+  <button class="pill" id="lang">العربية</button>
+  <h1 data-t="title"></h1>
+  <div class="heroes">
+    <figure><img src="img/ak.webp" alt=""><input id="nameA" maxlength="14"></figure>
+    <b>VS</b>
+    <figure><img src="img/zk.webp" alt=""><input id="nameZ" maxlength="14"></figure>
+  </div>
+  <div class="choices" id="mode">
+    <button data-v="cpu" data-t="cpu"></button><button data-v="two" data-t="two"></button>
+  </div>
+  <div class="choices" id="level">
+    <button data-v="1" data-t="easy"></button><button data-v="2" data-t="mid"></button><button data-v="3" data-t="hard"></button>
+  </div>
+  <button class="big" id="play" data-t="play"></button>
+  <button class="big alt" id="resume" data-t="resume" hidden></button>
+  <p class="stars" id="stars"></p>
+</section>
+
+<main id="game" hidden>
+  <header class="player" id="pz"><img src="img/zk.webp" alt=""><div><strong></strong><div class="taken"></div></div><span class="bubble"></span></header>
+  <div id="wrap"><div id="board"></div></div>
+  <footer class="player" id="pa"><img src="img/ak.webp" alt=""><div><strong></strong><div class="taken"></div></div><span class="bubble"></span></footer>
+  <nav>
+    <button id="home">🏠<small data-t="home"></small></button>
+    <button id="undo">↩️<small data-t="undo"></small></button>
+    <button id="hint">💡<small data-t="hint"></small></button>
+    <button id="sound">🔊<small data-t="sound"></small></button>
+    <button id="labels">♞<small data-t="labels"></small></button>
+  </nav>
+</main>
+
+<div id="modal" hidden><div class="card"><div id="mbody"></div></div></div>
+<canvas id="fx"></canvas>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
