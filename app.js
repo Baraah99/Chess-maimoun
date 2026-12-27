@@ -6,14 +6,14 @@ const T = {
     fifty:'50 moves without a capture or pawn move.', bare:'Not enough pieces to checkmate.', mate:'Checkmate!', again:'Play again',
     check:'Check! 😮', promo:'Choose your new hero!', think:'Hmm… 🤔', stars:'⭐ Games won against the computer: ',
     yay:['Got one! 😄','Yes! 💪','Mine! ⭐','Boom! 💥'], oops:['Oh no! 🙈','Hey! 😅','Good move! 👏','Ouch! 🙃'],
-    p1:'Player 1', p2:'Player 2' },
+    p1:'Rami', p2:'Maimoun' },
   ar: { title:'👑 مملكة الشطرنج', cpu:'🤖 ضد الكمبيوتر', two:'👫 لاعبان', easy:'🐣 سهل', mid:'🦊 متوسط', hard:'🦁 صعب',
     play:'▶ العب!', resume:'⏯ أكمل اللعبة', home:'القائمة', undo:'تراجع', hint:'تلميح', sound:'الصوت', labels:'الرموز',
     wins:'فاز {n}! 🎉', draw:'تعادل! 🤝', stale:'لا توجد نقلة ممكنة ولا يوجد كش.', rep:'تكرّر الوضع ثلاث مرات.',
     fifty:'خمسون نقلة دون أكل أو تحريك بيدق.', bare:'القطع لا تكفي للإماتة.', mate:'كش مات!', again:'العب مرة أخرى',
     check:'كش! 😮', promo:'اختر بطلك الجديد!', think:'أفكّر… 🤔', stars:'⭐ انتصاراتك على الكمبيوتر: ',
     yay:['أمسكتها! 😄','رائع! 💪','صارت لي! ⭐','بوم! 💥'], oops:['أوه لا! 🙈','مهلاً! 😅','نقلة جيدة! 👏','آخ! 🙃'],
-    p1:'اللاعب ١', p2:'اللاعب ٢' }
+    p1:'رامي', p2:'ميمون' }
 };
 const SYM = { k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' };
 const store = {
@@ -94,13 +94,12 @@ const cells = [...Array(64)].map((_, i) => {
   const c = document.createElement('button');
   c.onclick = () => tap(i); board.appendChild(c); return c;
 });
-// with two players the board flips so whoever's turn it is sits at the bottom
+// the board stays still: Rami at the bottom, Maimoun at the top
 function draw(anim) {
-  const s = state(), last = history[history.length - 1].move, flip = mode === 'two' && s.turn === 'z';
+  const s = state(), last = history[history.length - 1].move;
   const check = Chess.inCheck(s);
-  cells.forEach((c, pos) => c.onclick = () => tap(flip ? 63 - pos : pos));
   cells.forEach((c, pos) => {
-    const i = flip ? 63 - pos : pos, p = s.b[i];
+    const i = pos, p = s.b[i];
     let cls = 'sq' + (((pos >> 3) + pos) % 2 ? '' : ' light');
     if (last && (i === last.from || i === last.to)) cls += ' last';
     if (i === sel) cls += ' sel';
@@ -112,7 +111,7 @@ function draw(anim) {
     c.innerHTML = p ? `<img class="piece" src="img/${p}.webp" alt="" style="z-index:${(pos >> 3) + 1}"><span class="sym">${SYM[p[1]]}\uFE0E</span>` : '';
   });
   if (anim && last) {
-    const at = i => cells[flip ? 63 - i : i], img = at(last.to).querySelector('img');
+    const at = i => cells[i], img = at(last.to).querySelector('img');
     if (img && img.animate) {
       const a = at(last.from).getBoundingClientRect(), b = at(last.to).getBoundingClientRect();
       img.style.zIndex = 50;
@@ -154,7 +153,7 @@ function play(m) {
   if (next.captured) {
     tone([300, 450, 700]);
     say(before.turn, rand(t('yay'))); say(next.turn, rand(t('oops')));
-    const r = cells[mode === 'two' && next.turn === 'z' ? 63 - m.to : m.to].getBoundingClientRect();
+    const r = cells[m.to].getBoundingClientRect();
     burst(r.x + r.width / 2, r.y + r.height / 2, 28, 9);
   } else tone(m.castle ? [330, 392, 494] : [392, 523]);
   if (result) { store.set('game', null); setTimeout(() => finish(result), 650); return; }
@@ -258,7 +257,7 @@ function refreshMenu() {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   $('#lang').textContent = lang === 'ar' ? 'English' : 'العربية';
-  $('#nameA').placeholder = t('p1'); $('#nameZ').placeholder = t('p2');
+  $('#nameA').value = store.get('nameA', '') || t('p1'); $('#nameZ').value = store.get('nameZ', '') || t('p2');
   pick('mode', mode); pick('level', level);
   $('#level').hidden = mode !== 'cpu';
   $('#resume').hidden = !store.get('game');
@@ -266,7 +265,6 @@ function refreshMenu() {
 }
 $('#lang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; store.set('lang', lang); refreshMenu(); };
 for (const id of ['nameA', 'nameZ']) {
-  $('#' + id).value = store.get(id, '');
   $('#' + id).oninput = e => store.set(id, e.target.value);
 }
 document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { mode = b.dataset.v; store.set('mode', mode); pick('mode', mode); $('#level').hidden = mode !== 'cpu'; });
